@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petal Dim — Dimsum Kekinian</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      :root {
+        --bg: #14101f;
+        --bg2: #1c1630;
+        --card: #211a37;
+        --pink: #ff3ea5;
+        --lime: #b6ff3c;
+        --yellow: #ffd23f;
+        --cyan: #3ef1ff;
+        --text: #f2eefb;
+        --muted: #a89cc8;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        background-image:
+          radial-gradient(circle at 15% 10%, rgba(255,62,165,0.12), transparent 40%),
+          radial-gradient(circle at 85% 20%, rgba(182,255,60,0.10), transparent 40%),
+          radial-gradient(circle at 50% 90%, rgba(62,241,255,0.10), transparent 40%);
+      }
+
+      h1, h2, h3, h4 {
+        font-family: "Baloo 2", sans-serif;
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 1.75rem;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: rgba(20,16,31,0.85);
+        backdrop-filter: blur(12px);
+      }
+
+      .navbar .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .navbar .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+
+      .logo-placeholder {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--pink), var(--cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .navbar .brand span {
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 700;
+        font-size: 19px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 0.5rem 0.9rem;
+        border-radius: 50px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--bg);
+        background: var(--lime);
+      }
+
+      /* ===== BENTO BOARD ===== */
+      .board {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 1.75rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 900px) {
+        .board {
+          grid-template-columns: repeat(4, 1fr);
+          grid-auto-rows: minmax(90px, auto);
+        }
+      }
+
+      .bento {
+        background: var(--card);
+        border-radius: 22px;
+        border: 1px solid rgba(255,255,255,0.06);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .bento:hover {
+        transform: translateY(-4px);
+      }
+
+      /* --- Hero card --- */
+      .bento.hero-card {
+        grid-column: span 4;
+        background: linear-gradient(135deg, #241a3b, #2c1c42);
+        padding: 2.5rem;
+      }
+
+      @media (min-width: 900px) {
+        .bento.hero-card { grid-column: span 3; grid-row: span 2; }
+      }
+
+      .hero-card .eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--yellow);
+        padding: 0.3rem 0.9rem;
+        border-radius: 50px;
+        margin-bottom: 1rem;
+      }
+
+      .hero-card h1 {
+        font-size: 40px;
+        line-height: 1.15;
+        margin-bottom: 0.9rem;
+        background: linear-gradient(90deg, var(--pink), var(--cyan));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-card p {
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.75;
+        max-width: 480px;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+      .btn-primary, .btn-ghost {
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13.5px;
+        padding: 0.75rem 1.4rem;
+        border-radius: 50px;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-primary {
+        background: var(--pink);
+        color: #14101f;
+        box-shadow: 0 0 0 rgba(255,62,165,0);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 0 25px rgba(255,62,165,0.55);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255,255,255,0.25);
+      }
+
+      .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      /* --- Small info cards --- */
+      .bento.info-card { grid-column: span 4; }
+
+      @media (min-width: 900px) {
+        .bento.info-card { grid-column: span 1; }
+      }
+
+      .info-card .ic-tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .info-card.c-pink .ic-tag { color: var(--pink); }
+      .info-card.c-lime .ic-tag { color: var(--lime); }
+      .info-card.c-cyan .ic-tag { color: var(--cyan); }
+      .info-card.c-yellow .ic-tag { color: var(--yellow); }
+
+      .info-card .ic-value {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      .info-card .ic-icon {
+        font-size: 26px;
+        margin-bottom: 0.6rem;
+        display: block;
+      }
+
+      /* --- Section label inside board --- */
+      .bento.section-label {
+        grid-column: span 4;
+        background: transparent;
+        border: none;
+        padding: 1.5rem 0.25rem 0;
+        box-shadow: none;
+      }
+
+      .section-label .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--bg);
+        font-weight: 800;
+        font-size: 14px;
+        margin-right: 0.7rem;
+      }
+
+      .section-label h2 {
+        display: inline-flex;
+        align-items: center;
+        font-size: 22px;
+      }
+
+      .section-label p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 0.4rem;
+        margin-left: 46px;
+      }
+
+      /* --- Product card --- */
+      .bento.product-card {
+        grid-column: span 4;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      @media (min-width: 900px) {
+        .bento.product-card { grid-column: span 4 / span 4; }
+      }
+
+      @media (min-width: 900px) {
+        .products-row { grid-column: span 4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      }
+
+      .product-photo {
+        height: 190px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px 22px 0 0;
+      }
+
+      .product-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .bg-hijau { background: #1e3a2a; }
+      .bg-pink { background: #3a1e2e; }
+      .bg-ungu { background: #2a1e3a; }
+
+      .product-photo .glow-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: var(--yellow);
+        color: var(--bg);
+        padding: 0.3rem 0.8rem;
+        border-radius: 50px;
+      }
+
+      .product-body {
+        padding: 1.25rem 1.4rem 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-body h3 {
+        font-size: 21px;
+        margin-bottom: 0.35rem;
+      }
+
+      .product-body .p-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+      }
+
+      .free-saus {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--lime);
+        border: 1px solid var(--lime);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        margin-bottom: 0.85rem;
+        width: fit-content;
+      }
+
+      .p-extra {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.65;
+        border-top: 1px dashed rgba(255,255,255,0.12);
+        padding-top: 0.7rem;
+        margin-bottom: 1rem;
+      }
+
+      .p-extra strong { color: var(--text); }
+
+      .packages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        margin-top: auto;
+      }
+
+      .package-glow {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 14px;
+        padding: 0.7rem 0.5rem 0.85rem;
+        text-align: center;
+        transition: all 0.2s ease;
+      }
+
+      .package-glow:hover {
+        border-color: var(--pink);
+        box-shadow: 0 0 18px rgba(255,62,165,0.35);
+      }
+
+      .package-glow .pg-label {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .package-glow .pg-price {
+        font-family: "Baloo 2", sans-serif;
+        font-size: 17px;
+        color: var(--yellow);
+        margin: 0.25rem 0 0.5rem;
+      }
+
+      .qty-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0,0,0,0.25);
+        border-radius: 50px;
+        padding: 3px;
+      }
+
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        border: none;
+        border-radius: 50%;
+        background: var(--cyan);
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s ease;
+      }
+
+      .qty-btn:hover { background: var(--pink); }
+      .qty-btn:active { transform: scale(0.9); }
+
+      .qty-display {
+        width: 20px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* --- Flow steps card (horizontal) --- */
+      .bento.flow-card {
+        grid-column: span 4;
+        overflow-x: auto;
+      }
+
+      .flow-track {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+        min-width: 640px;
+      }
+
+      .flow-step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+        padding: 0 0.5rem;
+      }
+
+      .flow-step .fs-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 2px solid var(--lime);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--lime);
+        margin: 0 auto 0.7rem;
+        background: var(--bg2);
+        position: relative;
+        z-index: 2;
+      }
+
+      .flow-step::after {
+        content: "";
+        position: absolute;
+        top: 23px;
+        left: 50%;
+        width: 100%;
+        border-top: 2px dashed rgba(182,255,60,0.35);
+        z-index: 1;
+      }
+
+      .flow-step:last-child::after { display: none; }
+
+      .flow-step h4 {
+        font-size: 13.5px;
+        margin-bottom: 0.35rem;
+      }
+
+      .flow-step p {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* --- Transaction detail cards --- */
+      .bento.detail-card { grid-column: span 4; }
+
+      @media (min-width: 900px) {
+        .bento.detail-card { grid-column: span 2; }
+      }
+
+      .detail-card h4 {
+        font-size: 14.5px;
+        margin-bottom: 0.7rem;
+        color: var(--cyan);
+      }
+
+      .detail-card ul, .detail-card ol {
+        padding-left: 1.1rem;
+        font-size: 12.5px;
+        line-height: 1.85;
+        color: var(--muted);
+      }
+
+      .detail-card p {
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .detail-card strong { color: var(--text); }
+
+      /* --- Form neon card --- */
+      .bento.form-card {
+        grid-column: span 4;
+        border: 1px solid var(--pink);
+        box-shadow: 0 0 30px rgba(255,62,165,0.15);
+      }
+
+      .form-card h3 {
+        font-size: 22px;
+        margin-bottom: 0.3rem;
+      }
+
+      .form-card .form-sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 1.5rem;
+      }
+
+      .field-group { margin-bottom: 1rem; }
+
+      .field-group label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+
+      .field-group input,
+      .field-group select,
+      .field-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.15);
+        background: rgba(0,0,0,0.25);
+        font-size: 14px;
+        color: var(--text);
+        outline: none;
+        font-family: "Space Grotesk", sans-serif;
+        transition: all 0.2s ease;
+      }
+
+      .field-group input:focus,
+      .field-group select:focus,
+      .field-group textarea:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 12px rgba(62,241,255,0.25);
+      }
+
+      .field-group textarea { resize: vertical; min-height: 60px; }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 560px) {
+        .field-row { grid-template-columns: 1fr 1fr; }
+      }
+
+      /* ===== ORDER SUMMARY (sticky) ===== */
+      .order-summary {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(20,16,31,0.97);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--pink);
+        padding: 1rem 1.25rem 1.25rem;
+        z-index: 999;
+      }
+
+      .summary-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .summary-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+      }
+
+      .summary-total {
+        font-family: "Baloo 2", sans-serif;
+        font-size: 18px;
+        color: var(--yellow);
+      }
+
+      .summary-items {
+        max-height: 100px;
+        overflow-y: auto;
+        margin-bottom: 0.75rem;
+        font-size: 13px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.2rem 0;
+        border-bottom: 1px dashed rgba(255,255,255,0.1);
+      }
+
+      .summary-item .item-qty { color: var(--cyan); margin: 0 0.3rem; }
+
+      .empty-message {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 0.25rem;
+      }
+
+      .summary-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+
+      .reset-btn {
+        padding: 0.7rem 1.2rem;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        font-family: "Space Grotesk", sans-serif;
+        transition: all 0.2s ease;
+      }
+
+      .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      .checkout-btn {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        background: #25d366;
+        color: #0c1f14;
+        border: none;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .checkout-btn:hover:not(:disabled) {
+        box-shadow: 0 0 22px rgba(37,211,102,0.5);
+        transform: translateY(-2px);
+      }
+
+      .checkout-btn:active:not(:disabled) { transform: scale(0.97); }
+
+      .checkout-btn:disabled {
+        background: rgba(255,255,255,0.08);
+        color: var(--muted);
+        cursor: not-allowed;
+      }
+
+      /* ===== FOOTER ===== */
+      .site-footer {
+        max-width: 1300px;
+        margin: 1rem auto 0;
+        padding: 2rem 1.75rem 6.5rem;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner { grid-template-columns: 1.2fr 1fr; }
+      }
+
+      .footer-brand h4 {
+        color: var(--pink);
+        font-size: 18px;
+        margin-bottom: 0.6rem;
+      }
+
+      .footer-brand p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .footer-contact p {
+        font-size: 13px;
+        margin-bottom: 0.4rem;
+        color: var(--muted);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 11px;
+        color: #5c5480;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="brand">
+        <img src="images/logo-petaldim.jpeg" alt="Petal Dim" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;logo-placeholder&quot;>PD</div>')" />
+        <span>Petal Dim</span>
+      </div>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#alur">Cara Pesan</a>
+        <a href="#pesan">Pesan</a>
+      </div>
+    </nav>
+
+    <div class="board">
+      <!-- ===== HERO ===== -->
+      <div class="bento hero-card">
+        <span class="eyebrow">dimsum kekinian sejak 2026</span>
+        <h1>Dimsum Warna Warni yang Bikin Feed Kamu Lebih Hidup</h1>
+        <p>
+          Petal Dim bukan dimsum biasa. Tiap gigitan punya warna alami, rasa
+          gurih daging ayam, dan topping wortel yang bikin nagih. Cocok buat
+          nemenin nongkrong atau jadi menu andalan acara kumpul keluarga.
+        </p>
+        <div class="cta-row">
+          <a href="#menu" class="btn-primary">Lihat Menu →</a>
+          <a href="#pesan" class="btn-ghost">Langsung Pesan</a>
+        </div>
+      </div>
+
+      <div class="bento info-card c-yellow">
+        <span class="ic-icon">🕐</span>
+        <div class="ic-tag">Jam Buka</div>
+        <div class="ic-value">
+          Senin sampai Sabtu pukul 09.00 sampai 20.00 WIB<br />
+          Minggu pukul 10.00 sampai 18.00 WIB
+        </div>
+      </div>
+
+      <div class="bento info-card c-cyan">
+        <span class="ic-icon">✨</span>
+        <div class="ic-tag">Kenapa Petal Dim</div>
+        <div class="ic-value">
+          Dimsum premium bahan segar, halal, dan berkualitas. Dibuat setiap
+          hari dengan tekstur lembut serta isian melimpah.
+        </div>
+      </div>
+
+      <div class="bento info-card c-pink">
+        <span class="ic-icon">📦</span>
+        <div class="ic-tag">Minimal Order</div>
+        <div class="ic-value">
+          Pemesanan minimal 1 porsi. Untuk jumlah besar, pre order H-1 ya.
+        </div>
+      </div>
+
+      <!-- ===== SECTION: MENU ===== -->
+      <div class="bento section-label" id="menu">
+        <h2><span class="num">1</span>Pilih Rasa Favoritmu</h2>
+        <p>Tiga varian, satu topping wortel gurih, tinggal pilih paketnya.</p>
+      </div>
+
+      <!-- Dim Pink -->
+      <div class="bento product-card">
+        <div class="product-photo bg-pink">
+          <span class="glow-tag">Paling Laris</span>
+          <img src="images/dim-pink.jpeg" alt="Dim Pink" />
+        </div>
+        <div class="product-body">
+          <h3>Dim Pink</h3>
+          <p class="p-desc">
+            Rona pinknya datang dari buah naga asli, isian daging ayam dan
+            topping wortel yang bikin tampilannya makin menggoda.
+          </p>
+          <span class="free-saus">Gratis Saus Pedas Manis</span>
+          <div class="p-extra">
+            <strong>Kemasan:</strong> kotak mika plastik panjang.<br />
+            <strong>Kenapa harus coba:</strong> pewarna alami dari buah naga, daging ayam pilihan, tanpa pengawet, dibuat baru setiap hari.
+          </div>
+          <div class="packages">
+            <div class="package-glow">
+              <div class="pg-label">4 pcs</div>
+              <div class="pg-price">Rp 16.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+            <div class="package-glow">
+              <div class="pg-label">6 pcs</div>
+              <div class="pg-price">Rp 21.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dim Hijau -->
+      <div class="bento product-card">
+        <div class="product-photo bg-hijau">
+          <img src="images/dim-hijau.jpeg" alt="Dim Hijau" />
+        </div>
+        <div class="product-body">
+          <h3>Dim Hijau</h3>
+          <p class="p-desc">
+            Warna hijau segarnya asli dari matcha, isian daging ayam empuk
+            dengan taburan wortel di atasnya.
+          </p>
+          <span class="free-saus">Gratis Saus Pedas Manis</span>
+          <div class="p-extra">
+            <strong>Kemasan:</strong> kotak mika plastik panjang.<br />
+            <strong>Kenapa harus coba:</strong> pewarna alami dari matcha, daging ayam pilihan, tanpa pengawet, dibuat baru setiap hari.
+          </div>
+          <div class="packages">
+            <div class="package-glow">
+              <div class="pg-label">4 pcs</div>
+              <div class="pg-price">Rp 16.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+            <div class="package-glow">
+              <div class="pg-label">6 pcs</div>
+              <div class="pg-price">Rp 21.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dim Ungu -->
+      <div class="bento product-card">
+        <div class="product-photo bg-ungu">
+          <img src="images/dim-ungu.jpeg" alt="Dim Ungu" />
+        </div>
+        <div class="product-body">
+          <h3>Dim Ungu</h3>
+          <p class="p-desc">
+            Warna ungunya berasal dari kol ungu asli, dipadukan isian daging
+            ayam dan topping wortel di setiap potongnya.
+          </p>
+          <span class="free-saus">Gratis Saus Pedas Manis</span>
+          <div class="p-extra">
+            <strong>Kemasan:</strong> kotak mika plastik panjang.<br />
+            <strong>Kenapa harus coba:</strong> pewarna alami dari kol ungu, daging ayam pilihan, tanpa pengawet, dibuat baru setiap hari.
+          </div>
+          <div class="packages">
+            <div class="package-glow">
+              <div class="pg-label">4 pcs</div>
+              <div class="pg-price">Rp 16.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+            <div class="package-glow">
+              <div class="pg-label">6 pcs</div>
+              <div class="pg-price">Rp 21.000</div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SECTION: TENTANG KAMI ===== -->
+      <div class="bento section-label">
+        <h2><span class="num">2</span>Cerita Petal Dim</h2>
+        <p>Sedikit tentang dapur di balik setiap kotak dimsum kamu.</p>
+      </div>
+
+      <div class="bento info-card c-lime" style="grid-column: span 4;">
+        <span class="ic-icon">🥟</span>
+        <div class="ic-tag">Tentang Kami</div>
+        <div class="ic-value">
+          Petal Dim merupakan usaha kuliner yang menawarkan dimsum premium
+          dengan bahan baku segar, halal, dan berkualitas. Produk dibuat
+          setiap hari menggunakan resep yang menghasilkan tekstur lembut,
+          isian melimpah, serta berbagai pilihan rasa. Kami berkomitmen
+          memberikan makanan yang lezat, higienis, dan terjangkau sehingga
+          cocok dinikmati oleh semua kalangan.
+        </div>
+      </div>
+
+      <!-- ===== SECTION: CARA PESAN & BAYAR ===== -->
+      <div class="bento section-label" id="alur">
+        <h2><span class="num">3</span>Cara Pesan dan Bayar</h2>
+        <p>Pilih jalur pemesanan yang paling nyaman buat kamu.</p>
+      </div>
+
+      <div class="bento flow-card">
+        <div class="flow-track">
+          <div class="flow-step">
+            <div class="fs-circle">1</div>
+            <h4>Hubungi Kami</h4>
+            <p>Via WhatsApp, DM Instagram, atau marketplace atau layanan antar jika tersedia.</p>
+          </div>
+          <div class="flow-step">
+            <div class="fs-circle">2</div>
+            <h4>Pilih Menu</h4>
+            <p>Minimal 1 porsi. Untuk jumlah besar, pre order H-1.</p>
+          </div>
+          <div class="flow-step">
+            <div class="fs-circle">3</div>
+            <h4>Bayar</h4>
+            <p>Transfer BRI, BCA, Mandiri, QRIS, DANA, OVO, atau COD area tertentu.</p>
+          </div>
+          <div class="flow-step">
+            <div class="fs-circle">4</div>
+            <h4>Diterima</h4>
+            <p>Dikirim via GoSend, GrabExpress, atau kurir lokal setelah pembayaran dikonfirmasi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento detail-card">
+        <h4>🚚 Pengiriman</h4>
+        <ul>
+          <li>Menggunakan layanan GoSend, GrabExpress, atau kurir lokal</li>
+          <li>Dikirim setelah pembayaran dikonfirmasi</li>
+          <li>Produk frozen dikemas pakai ice gel agar tetap segar</li>
+          <li>Estimasi waktu kirim menyesuaikan lokasi pelanggan</li>
+        </ul>
+      </div>
+
+      <div class="bento detail-card">
+        <h4>💳 Metode Bayar</h4>
+        <ul>
+          <li><strong>Transfer Bank:</strong> BRI, BCA, Mandiri</li>
+          <li><strong>QRIS, DANA, OVO</strong></li>
+          <li><strong>COD</strong> khusus area tertentu</li>
+        </ul>
+      </div>
+
+      <div class="bento detail-card">
+        <h4>↩️ Penukaran Produk</h4>
+        <p>
+          Produk bisa ditukar kalau tidak sesuai pesanan atau rusak akibat
+          kemasan. Komplain diajukan maksimal 1 x 24 jam setelah barang
+          diterima, sertakan foto atau video sebagai bukti.
+        </p>
+      </div>
+
+      <div class="bento detail-card">
+        <h4>💬 Ada Kendala?</h4>
+        <p>
+          Hubungi layanan pelanggan lewat WhatsApp atau Instagram. Tim Petal
+          Dim merespons maksimal 1 x 24 jam dengan solusi berupa penggantian
+          produk, penukaran, atau pengembalian dana sesuai kebijakan.
+        </p>
+      </div>
+
+      <!-- ===== SECTION: LOKASI & KONTAK ===== -->
+      <div class="bento section-label">
+        <h2><span class="num">4</span>Temukan Kami</h2>
+        <p>Datang langsung atau sapa kami dulu lewat chat.</p>
+      </div>
+
+      <div class="bento info-card c-pink">
+        <span class="ic-icon">📍</span>
+        <div class="ic-tag">Alamat Toko</div>
+        <div class="ic-value">
+          Jalan Taman Sari, Tengkerang Selatan, Kec. Bukit Raya, Pekanbaru, Riau
+        </div>
+      </div>
+
+      <div class="bento info-card c-cyan">
+        <span class="ic-icon">📱</span>
+        <div class="ic-tag">WhatsApp</div>
+        <div class="ic-value">081339190141</div>
+      </div>
+
+      <div class="bento info-card c-lime">
+        <span class="ic-icon">✉️</span>
+        <div class="ic-tag">Email</div>
+        <div class="ic-value">shanianahak081@gmail.com</div>
+      </div>
+
+      <div class="bento info-card c-yellow">
+        <span class="ic-icon">📷</span>
+        <div class="ic-tag">Instagram</div>
+        <div class="ic-value">@petaldim.id</div>
+      </div>
+
+      <!-- ===== SECTION: FORM ===== -->
+      <div class="bento section-label" id="pesan">
+        <h2><span class="num">5</span>Konfirmasi Pesanan</h2>
+        <p>Lengkapi data di bawah, klik pesan, dan pesanan langsung terkirim ke WhatsApp kami.</p>
+      </div>
+
+      <div class="bento form-card">
+        <h3>Data Pemesan</h3>
+        <p class="form-sub">Pastikan nomor WhatsApp aktif ya, supaya admin gampang menghubungi.</p>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="customerName">Nama Lengkap</label>
+            <input type="text" id="customerName" placeholder="Nama kamu" required />
+          </div>
+          <div class="field-group">
+            <label for="customerPhone">Nomor WhatsApp</label>
+            <input type="tel" id="customerPhone" placeholder="08xx xxxx xxxx" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="customerDate">Tanggal Ambil atau Kirim</label>
+            <input type="date" id="customerDate" required />
+          </div>
+          <div class="field-group">
+            <label for="customerTime">Jam</label>
+            <select id="customerTime" required>
+              <option value="">Pilih jam</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="customerNote">Catatan Tambahan</label>
+          <textarea id="customerNote" placeholder="Contoh: tanpa saus, untuk acara keluarga, dll."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDER SUMMARY (Sticky) ===== -->
+    <div class="order-summary" id="orderSummary">
+      <div class="summary-top">
+        <span class="summary-title">Ringkasan Pesanan</span>
+        <span class="summary-total" id="totalPrice">Rp 0</span>
+      </div>
+      <div class="summary-items" id="summaryItems">
+        <div class="empty-message">Belum ada pesanan terpilih</div>
+      </div>
+      <div class="summary-actions">
+        <button class="reset-btn" onclick="resetOrder()">↺ Reset</button>
+        <button class="checkout-btn" id="checkoutBtn" disabled onclick="checkout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.992-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.316 1.592 5.43.003 9.85-4.415 9.853-9.846.002-2.63-1.023-5.101-2.886-6.964-1.864-1.863-4.334-2.887-6.962-2.888-5.432 0-9.851 4.415-9.855 9.846-.001 2.025.546 3.46 1.532 5.431l-.993 3.626 3.795-.997zm11.332-6.757c-.29-.145-1.714-.846-1.979-.942-.266-.096-.459-.145-.653.146-.193.29-.749.942-.918 1.134-.169.192-.338.217-.628.072-.29-.145-1.223-.45-2.328-1.437-.86-.767-1.44-1.716-1.609-2.006-.169-.29-.018-.447.127-.591.13-.13.29-.338.435-.507.145-.169.193-.29.29-.483.097-.193.048-.361-.024-.507-.072-.145-.653-1.573-.895-2.152-.236-.569-.475-.492-.653-.501-.17-.008-.364-.01-.559-.01-.193 0-.507.072-.772.361-.266.29-1.014.991-1.014 2.415 0 1.425 1.038 2.801 1.182 2.995.145.193 2.044 3.122 4.953 4.377.692.299 1.232.478 1.653.612.695.221 1.329.19 1.83.115.558-.084 1.714-.7 1.955-1.376.242-.676.242-1.255.17-1.376-.073-.121-.266-.193-.556-.338z" />
+          </svg>
+          Pesan via WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h4>Petal Dim</h4>
+          <p>
+            Dimsum warna warni buatan rumahan dengan tiga varian pewarna
+            alami, tanpa pengawet, dibuat fresh setiap ada pesanan masuk.
+          </p>
+        </div>
+        <div class="footer-contact">
+          <p>📍 Jalan Taman Sari, Tengkerang Selatan, Kec. Bukit Raya, Pekanbaru, Riau</p>
+          <p>📱 081339190141</p>
+          <p>✉️ shanianahak081@gmail.com</p>
+          <p>📷 @petaldim.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Petal Dim. Semua hak cipta dilindungi.</div>
+    </footer>
+
+    <script>
+      const products = {
+        "Dim Hijau 4 pcs": { name: "Dim Hijau", variant: "4 pcs", price: 16000 },
+        "Dim Hijau 6 pcs": { name: "Dim Hijau", variant: "6 pcs", price: 21000 },
+        "Dim Pink 4 pcs": { name: "Dim Pink", variant: "4 pcs", price: 16000 },
+        "Dim Pink 6 pcs": { name: "Dim Pink", variant: "6 pcs", price: 21000 },
+        "Dim Ungu 4 pcs": { name: "Dim Ungu", variant: "4 pcs", price: 16000 },
+        "Dim Ungu 6 pcs": { name: "Dim Ungu", variant: "6 pcs", price: 21000 },
+      };
+
+      const cart = {};
+
+      function updateQty(btn, change) {
+        const control = btn.parentElement;
+        const display = control.querySelector(".qty-display");
+        let qty = parseInt(display.textContent) + change;
+        qty = Math.max(0, qty);
+        display.textContent = qty;
+
+        const glow = control.closest(".package-glow");
+        const card = control.closest(".product-card");
+        const productName = card.querySelector(".product-body h3").textContent;
+        const variantLabel = glow.querySelector(".pg-label").textContent;
+        const key = productName + " " + variantLabel;
+
+        if (qty === 0) {
+          delete cart[key];
+        } else {
+          cart[key] = { qty, price: products[key].price };
+        }
+
+        updateSummary();
+      }
+
+      function updateSummary() {
+        const summaryItems = document.getElementById("summaryItems");
+        const totalPrice = document.getElementById("totalPrice");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+
+        if (Object.keys(cart).length === 0) {
+          summaryItems.innerHTML = '<div class="empty-message">Belum ada pesanan terpilih</div>';
+          totalPrice.textContent = "Rp 0";
+          checkoutBtn.disabled = true;
+          return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        for (const [key, item] of Object.entries(cart)) {
+          const subtotal = item.qty * item.price;
+          total += subtotal;
+          const subtotalStr = subtotal.toLocaleString("id-ID");
+          html += `<div class="summary-item">
+      <span>${key} <span class="item-qty">×${item.qty}</span></span>
+      <span>Rp ${subtotalStr}</span>
+    </div>`;
+        }
+
+        summaryItems.innerHTML = html;
+        totalPrice.textContent = "Rp " + total.toLocaleString("id-ID");
+        checkoutBtn.disabled = false;
+      }
+
+      function resetOrder() {
+        document.querySelectorAll(".qty-display").forEach((el) => (el.textContent = "0"));
+        Object.keys(cart).forEach((key) => delete cart[key]);
+        updateSummary();
+      }
+
+      function checkout() {
+        const keys = Object.keys(cart);
+        if (keys.length === 0) return;
+
+        const name = document.getElementById("customerName").value.trim() || "Belum diisi";
+        const phone = document.getElementById("customerPhone").value.trim() || "Belum diisi";
+        const date = document.getElementById("customerDate").value || "Belum diisi";
+        const time = document.getElementById("customerTime").value || "Belum diisi";
+        const note = document.getElementById("customerNote").value.trim() || "Belum diisi";
+
+        if (!name || !phone || !date || !time) {
+          alert("Mohon lengkapi semua data pemesan terlebih dahulu!");
+          return;
+        }
+
+        let message = "🌈 *PETAL DIM — PESANAN BARU*\n\n";
+        message += `Nama: ${name}\n`;
+        message += `WhatsApp: ${phone}\n`;
+        message += `Tanggal: ${date}\n`;
+        message += `Jam: ${time}\n\n`;
+        message += `Detail Pesanan:\n`;
+
+        let total = 0;
+        for (const [key, item] of Object.entries(cart)) {
+          const subtotal = item.qty * item.price;
+          total += subtotal;
+          const subtotalStr = subtotal.toLocaleString("id-ID");
+          message += `• ${key} (x${item.qty}) = Rp ${subtotalStr}\n`;
+        }
+
+        const totalStr = total.toLocaleString("id-ID");
+        message += `\nTotal: Rp ${totalStr}`;
+        message += `\n\nCatatan: ${note}`;
+        message += "\n\nMakasih sudah pesan Petal Dim! 🙏";
+
+        const waNumber = "6281339190141";
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
